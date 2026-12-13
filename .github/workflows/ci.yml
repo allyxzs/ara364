@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Maxima
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y maxima
+      - name: Testes
+        run: |
+          chmod +x bin/ara364
+          make test
+      - name: Versão e demo
+        run: |
+          ./bin/ara364 --version
+          ./bin/ara364 demo
+      - name: grafico.svg determinístico
+        run: |
+          make grafico
+          git diff --exit-code assets/grafico.svg
