@@ -1,0 +1,76 @@
+#!/bin/sh
+# Lançador do ARA 364 — Álgebra comutativa em Maxima.
+# Acha o maxima em $MAXIMA, ~/maxima-ara364/root/usr/bin ou PATH.
+# O Maxima não tem sockets: serve usa o despachante Python em
+# src/web.py, que só entrega respostas calculadas pelo núcleo.
+# Para os demais comandos, gera um driver temporário que carrega
+# src/ara364.mac (load não ecoa o fonte), chama main364([...]) e
+# grava o código de saída num arquivo de status.
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export ARA364_HOME="$DIR"
+PATH=${PATH:-/usr/bin:/bin}
+export PATH
+
+if [ "$1" = "serve" ]; then
+  shift
+  PORTA=3640
+  if [ "$1" = "--port" ] && [ -n "$2" ]; then PORTA="$2";
+  elif [ -n "$1" ]; then echo "Uso: ./bin/ara364 serve [--port 3640]" >&2; exit 1; fi
+  exec python3 "$DIR/src/web.py" "$PORTA"
+fi
+
+MAXIMA_BIN=""
+# candidatos a home: $HOME e dois níveis acima do projeto
+for h in ${HOME:-} "$(CDPATH= cd -- "$DIR/../.." && pwd)"; do
+  if [ -z "$MAXIMA_BIN" ] && [ -n "$h" ] && [ -x "$h/maxima-ara364/root/usr/bin/maxima" ]; then
+    MAXIMA_BIN="$h/maxima-ara364/root/usr/bin/maxima"
+    MAXIMA_PREFIX="$h/maxima-ara364/root/usr"
+    export MAXIMA_PREFIX
+  fi
+done
+if [ -n "${MAXIMA:-}" ] && [ -x "$MAXIMA" ]; then
+  MAXIMA_BIN="$MAXIMA"
+  unset MAXIMA_PREFIX
+fi
+if [ -z "$MAXIMA_BIN" ] && command -v maxima >/dev/null 2>&1; then
+  MAXIMA_BIN=$(command -v maxima)
+fi
+if [ -z "$MAXIMA_BIN" ]; then
+  echo "Erro: maxima não encontrado (procurei \$MAXIMA, ~/maxima-ara364 e PATH)." >&2
+  echo "Instale com: sudo apt-get install -y maxima" >&2
+  exit 1
+fi
+
+# valida argumentos (comandos e números) antes de montar o driver
+ARGS=""
+for a in "$@"; do
+  case "$a" in
+    *[!A-Za-z0-9._/-]*)
+      echo "Erro: argumento inválido: $a" >&2; exit 1 ;;
+  esac
+  if [ -z "$ARGS" ]; then ARGS="\"$a\""; else ARGS="$ARGS, \"$a\""; fi
+done
+
+TMP364=$(mktemp -d "${TMPDIR:-/tmp}/ara364.XXXXXX") || exit 1
+trap 'rm -rf "$TMP364"' EXIT INT TERM
+{
+  printf 'load("%s/src/ara364.mac")$\n' "$DIR"
+  printf 'codigo364: main364([%s])$\n' "$ARGS"
+  printf 'with_stdout("%s/status", print(codigo364))$\n' "$TMP364"
+  printf 'quit()$\n'
+} > "$TMP364/driver.mac"
+
+# --batch-string ecoa 2 linhas (branco + load); removemos só elas.
+# O aviso do sistema de ajuda (extração local sem /usr/share/doc)
+# vai para stderr e é filtrado; outros erros passam.
+"$MAXIMA_BIN" --very-quiet --batch-string="load(\"$TMP364/driver.mac\")\$" \
+  2>"$TMP364/stderr" | tail -n +3
+grep -v -e 'SIMPLE-WARNING' -e 'CL-INFO' -e '^$' "$TMP364/stderr" >&2 || true
+
+if [ -f "$TMP364/status" ]; then
+  CODIGO=$(tr -d ' \n' < "$TMP364/status")
+  case "$CODIGO" in ''|*[!0-9]*) CODIGO=1 ;; esac
+  exit "$CODIGO"
+fi
+echo "Erro: o núcleo Maxima não devolveu código de saída." >&2
+exit 1
