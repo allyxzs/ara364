@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="460" viewBox="0 0 820 460">
+<rect x="0" y="0" width="820" height="460" fill="#d9b98a"/>
+<rect x="24" y="24" width="772" height="412" fill="#e8d3ac" stroke="#8a6d3b" stroke-width="2"/>
+<text x="48" y="62" font-family="monospace" font-size="20" fill="#1e4d3b">FICHA DE INVENTÁRIO - ARA 364</text>
+<text x="48" y="86" font-family="monospace" font-size="13" fill="#5b4a2a">k[x,y]/&lt;x^2, x*y&gt; - função de Hilbert H(d) e monômios padrão de I1</text>
+<rect x="70" y="260" width="40" height="70" fill="#1e4d3b"/>
+<text x="84" y="252" font-family="monospace" font-size="15" fill="#1e4d3b">1</text>
+<text x="78" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=0</text>
+<rect x="132" y="190" width="40" height="140" fill="#1e4d3b"/>
+<text x="146" y="182" font-family="monospace" font-size="15" fill="#1e4d3b">2</text>
+<text x="140" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=1</text>
+<rect x="194" y="260" width="40" height="70" fill="#1e4d3b"/>
+<text x="208" y="252" font-family="monospace" font-size="15" fill="#1e4d3b">1</text>
+<text x="202" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=2</text>
+<rect x="256" y="260" width="40" height="70" fill="#1e4d3b"/>
+<text x="270" y="252" font-family="monospace" font-size="15" fill="#1e4d3b">1</text>
+<text x="264" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=3</text>
+<rect x="318" y="260" width="40" height="70" fill="#1e4d3b"/>
+<text x="332" y="252" font-family="monospace" font-size="15" fill="#1e4d3b">1</text>
+<text x="326" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=4</text>
+<rect x="380" y="260" width="40" height="70" fill="#1e4d3b"/>
+<text x="394" y="252" font-family="monospace" font-size="15" fill="#1e4d3b">1</text>
+<text x="388" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=5</text>
+<rect x="442" y="260" width="40" height="70" fill="#1e4d3b"/>
+<text x="456" y="252" font-family="monospace" font-size="15" fill="#1e4d3b">1</text>
+<text x="450" y="352" font-family="monospace" font-size="13" fill="#5b4a2a">d=6</text>
+<line x1="56" y1="330" x2="510" y2="330" stroke="#8a6d3b" stroke-width="2"/>
+<text x="48" y="386" font-family="monospace" font-size="13" fill="#5b4a2a">H = 1, 2, 1, 1, 1, 1, 1 - série 1 + 2t + t^2/(1 - t)</text>
+<text x="560" y="120" font-family="monospace" font-size="13" fill="#5b4a2a">I1: escada (x -&gt;, y ^)</text>
+<rect x="560" y="256" width="46" height="46" fill="#1e4d3b" stroke="#8a6d3b"/>
+<text x="566" y="284" font-family="monospace" font-size="12" fill="#e8d3ac">1</text>
+<rect x="560" y="204" width="46" height="46" fill="#1e4d3b" stroke="#8a6d3b"/>
+<text x="566" y="232" font-family="monospace" font-size="12" fill="#e8d3ac">y</text>
+<rect x="560" y="152" width="46" height="46" fill="#1e4d3b" stroke="#8a6d3b"/>
+<text x="566" y="180" font-family="monospace" font-size="12" fill="#e8d3ac">y^2</text>
+<rect x="560" y="100" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="566" y="128" font-family="monospace" font-size="12" fill="#5b4a2a">y^3</text>
+<rect x="612" y="256" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="618" y="284" font-family="monospace" font-size="12" fill="#5b4a2a">x</text>
+<rect x="612" y="204" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="618" y="232" font-family="monospace" font-size="12" fill="#5b4a2a">x*y</text>
+<rect x="612" y="152" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="618" y="180" font-family="monospace" font-size="12" fill="#5b4a2a">x*y^2</text>
+<rect x="612" y="100" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="618" y="128" font-family="monospace" font-size="12" fill="#5b4a2a">x*y^3</text>
+<rect x="664" y="256" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="670" y="284" font-family="monospace" font-size="12" fill="#5b4a2a">x^2</text>
+<rect x="664" y="204" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="670" y="232" font-family="monospace" font-size="12" fill="#5b4a2a">x^2*y</text>
+<rect x="664" y="152" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="670" y="180" font-family="monospace" font-size="12" fill="#5b4a2a">x^2*y^2</text>
+<rect x="664" y="100" width="46" height="46" fill="#cbb27f" stroke="#8a6d3b"/>
+<text x="670" y="128" font-family="monospace" font-size="12" fill="#5b4a2a">x^2*y^3</text>
+<g transform="rotate(-8 680 400)"><rect x="590" y="378" width="180" height="40" fill="none" stroke="#1e4d3b" stroke-width="3"/><text x="606" y="404" font-family="monospace" font-size="19" fill="#1e4d3b">RESTO ZERO</text></g>
+</svg>
